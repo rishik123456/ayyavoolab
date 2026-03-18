@@ -664,9 +664,111 @@
                 gap: 1.5rem;
             }
         }
+
+        /*
+        ==========================================================================
+        * POPUP BANNER STYLES
+        ==========================================================================
+        */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 21, 46, 0.85);
+            backdrop-filter: blur(5px);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.4s ease, visibility 0.4s ease;
+        }
+
+        .popup-overlay.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .popup-content {
+            background: var(--background-light);
+            border: 2px solid var(--accent-electric-blue);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            width: 90%;
+            max-width: 600px;
+            text-align: center;
+            position: relative;
+            transform: scale(0.8);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+
+        .popup-overlay.show .popup-content {
+            transform: scale(1);
+        }
+
+        .popup-close {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.8rem;
+            color: var(--secondary-text);
+            cursor: pointer;
+            line-height: 1;
+            transition: color 0.3s ease;
+        }
+
+        .popup-close:hover {
+            color: var(--accent-yellow-highlight);
+        }
+
+        .popup-icon {
+            font-size: 3.5rem;
+            color: var(--accent-yellow-highlight);
+            margin-bottom: 20px;
+            animation: bounceIn 1s ease;
+        }
+
+        .popup-title {
+            font-size: 2.2rem;
+            color: var(--primary-dark-blue);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .popup-text {
+            font-size: 1.15rem;
+            color: var(--primary-text);
+            line-height: 1.6;
+            margin-bottom: 0;
+        }
+
+        .popup-text strong {
+            color: var(--accent-yellow-highlight);
+            font-weight: 600;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
     </style>
 </head>
 <body>
+    <!-- ======================= POPUP BANNER ======================= -->
+    <div class="popup-overlay" id="awardPopup">
+        <div class="popup-content">
+            <span class="popup-close" id="closePopup" title="Close">&times;</span>
+            <div class="popup-icon"><i class="fa-solid fa-trophy"></i></div>
+            <h2 class="popup-title">Congratulations!</h2>
+            <p class="popup-text">A special congratulations to <strong>Satish Selvam</strong> &amp; <strong>Velpandi Ayyavoo</strong> for winning the <br><strong>Highly Cited Paper Award 2025</strong>!</p>
+        </div>
+    </div>
+
     <!-- ======================= SCROLL TO TOP BUTTON ======================= -->
     <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">&#8679;</button>
 
@@ -835,6 +937,31 @@
     <script>
         // --- All JS logic wrapped in DOMContentLoaded for safety ---
         document.addEventListener('DOMContentLoaded', function() {
+
+            // --- Popup Banner Logic ---
+            const popupOverlay = document.getElementById('awardPopup');
+            const closePopupBtn = document.getElementById('closePopup');
+
+            // Show popup after a short delay to grab attention
+            setTimeout(() => {
+                if (popupOverlay) {
+                    popupOverlay.classList.add('show');
+                }
+            }, 800);
+
+            // Close popup on button click
+            if (closePopupBtn) {
+                closePopupBtn.addEventListener('click', () => {
+                    popupOverlay.classList.remove('show');
+                });
+            }
+
+            // Close popup on clicking outside the content box
+            window.addEventListener('click', (e) => {
+                if (e.target === popupOverlay) {
+                    popupOverlay.classList.remove('show');
+                }
+            });
 
             // --- Mobile Navbar Toggle Logic ---
             const toggler = document.querySelector('.navbar-toggler');
