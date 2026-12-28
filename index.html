@@ -375,6 +375,32 @@
 
         /*
         ==========================================================================
+        * NEW: ACCOMPLISHMENTS SECTION
+        ==========================================================================
+        */
+        #accomplishments {
+            border-top: 1px solid var(--border-color);
+        }
+
+        .accomplishments-grid {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .award-card strong {
+            color: var(--accent-yellow-highlight);
+            font-weight: 600;
+        }
+
+        .award-card .award-year {
+            display: inline-block;
+            margin-top: 0.5rem;
+            font-size: 0.95rem;
+            color: var(--secondary-text);
+        }
+
+        /*
+        ==========================================================================
         * GALLERY SECTIONS (UPDATED FOR DYNAMIC LAYOUT)
         ==========================================================================
         */
@@ -667,88 +693,30 @@
 
         /*
         ==========================================================================
-        * POPUP BANNER STYLES
+        * NEW: WINDING DOWN 2026 (LAB PHOTO)
         ==========================================================================
         */
-        .popup-overlay {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: rgba(0, 21, 46, 0.85);
-            backdrop-filter: blur(5px);
-            z-index: 9999;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            opacity: 0;
-            visibility: hidden;
-            transition: opacity 0.4s ease, visibility 0.4s ease;
+        #winding-down {
+            padding: 40px 0 100px 0;
         }
 
-        .popup-overlay.show {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .popup-content {
-            background: var(--background-light);
-            border: 2px solid var(--accent-electric-blue);
-            border-radius: var(--border-radius);
-            padding: 40px;
-            width: 90%;
-            max-width: 600px;
+        .winding-down-figure {
+            max-width: 900px;
+            margin: 0 auto;
             text-align: center;
-            position: relative;
-            transform: scale(0.8);
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
         }
 
-        .popup-overlay.show .popup-content {
-            transform: scale(1);
+        .winding-down-figure img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-md);
         }
 
-        .popup-close {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            font-size: 1.8rem;
-            color: var(--secondary-text);
-            cursor: pointer;
-            line-height: 1;
-            transition: color 0.3s ease;
-        }
-
-        .popup-close:hover {
-            color: var(--accent-yellow-highlight);
-        }
-
-        .popup-icon {
-            font-size: 3.5rem;
-            color: var(--accent-yellow-highlight);
-            margin-bottom: 20px;
-            animation: bounceIn 1s ease;
-        }
-
-        .popup-title {
-            font-size: 2.2rem;
-            color: var(--primary-dark-blue);
-            margin-bottom: 10px;
-            font-weight: 700;
-        }
-
-        .popup-text {
-            font-size: 1.15rem;
-            color: var(--primary-text);
-            line-height: 1.6;
+        .winding-down-figure figcaption {
+            margin-top: 30px;
             margin-bottom: 0;
-        }
-
-        .popup-text strong {
-            color: var(--accent-yellow-highlight);
-            font-weight: 600;
         }
 
         @keyframes bounceIn {
@@ -759,16 +727,6 @@
     </style>
 </head>
 <body>
-    <!-- ======================= POPUP BANNER ======================= -->
-    <div class="popup-overlay" id="awardPopup">
-        <div class="popup-content">
-            <span class="popup-close" id="closePopup" title="Close">&times;</span>
-            <div class="popup-icon"><i class="fa-solid fa-trophy"></i></div>
-            <h2 class="popup-title">Congratulations!</h2>
-            <p class="popup-text">A special congratulations to <strong>Satish Selvam</strong> &amp; <strong>Velpandi Ayyavoo</strong> for winning the <br><strong>Highly Cited Paper Award 2025</strong>!</p>
-        </div>
-    </div>
-
     <!-- ======================= SCROLL TO TOP BUTTON ======================= -->
     <button onclick="scrollToTop()" id="scrollTopBtn" title="Go to top">&#8679;</button>
 
@@ -793,6 +751,7 @@
                         <li><a href="expectations.html">Our Alumni</a></li>
                     </ul>
                 </li>
+                <li><a href="#accomplishments">Accomplishments</a></li>
                 <li><a href="#join-us">Join Us</a></li>
             </ul>
             <div class="navbar-right-items">
@@ -821,6 +780,16 @@
             </div>
         </div>
     </header>
+
+    <!-- ======================= NEW: WINDING DOWN 2026 ======================= -->
+    <section id="winding-down">
+        <div class="container">
+            <figure class="winding-down-figure">
+                <img src="Lab_holiday_party_-_2026_.jpg" alt="Members of the Ayyavoo Lab at the 2026 holiday party">
+                <figcaption class="section-title">Winding Down 2026</figcaption>
+            </figure>
+        </div>
+    </section>
     
     <!-- ======================= HIV OVERVIEW & STATS (IMPROVED) ======================= -->
     <section id="hiv-overview" class="reveal">
@@ -878,7 +847,21 @@
             </div>
         </section>
 
-
+        <!-- ======================= NEW: ACCOMPLISHMENTS ======================= -->
+        <section id="accomplishments" class="reveal">
+            <div class="container">
+                <h2 class="section-title">Accomplishments</h2>
+                <p class="section-subtitle">Recognition for the work coming out of our lab.</p>
+                <div class="approach-grid accomplishments-grid">
+                    <div class="approach-card award-card">
+                        <div class="icon"><i class="fa-solid fa-trophy"></i></div>
+                        <h3>Highly Cited Paper Award</h3>
+                        <p>Congratulations to <strong>Satish Selvam</strong> &amp; <strong>Velpandi Ayyavoo</strong> for winning the Highly Cited Paper Award.</p>
+                        <span class="award-year">2025</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
         <!-- ======================= RESEARCH GALLERY ======================= -->
 
@@ -937,31 +920,6 @@
     <script>
         // --- All JS logic wrapped in DOMContentLoaded for safety ---
         document.addEventListener('DOMContentLoaded', function() {
-
-            // --- Popup Banner Logic ---
-            const popupOverlay = document.getElementById('awardPopup');
-            const closePopupBtn = document.getElementById('closePopup');
-
-            // Show popup after a short delay to grab attention
-            setTimeout(() => {
-                if (popupOverlay) {
-                    popupOverlay.classList.add('show');
-                }
-            }, 800);
-
-            // Close popup on button click
-            if (closePopupBtn) {
-                closePopupBtn.addEventListener('click', () => {
-                    popupOverlay.classList.remove('show');
-                });
-            }
-
-            // Close popup on clicking outside the content box
-            window.addEventListener('click', (e) => {
-                if (e.target === popupOverlay) {
-                    popupOverlay.classList.remove('show');
-                }
-            });
 
             // --- Mobile Navbar Toggle Logic ---
             const toggler = document.querySelector('.navbar-toggler');
